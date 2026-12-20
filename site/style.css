@@ -144,6 +144,7 @@ main {
   font-family: 'Avenir Next', 'SF Pro Display', -apple-system, 'Segoe UI Variable Display', 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
   font-size: clamp(1.08rem, 5.1vw, 1.4rem);
   line-height: 1.25;
+  white-space: nowrap; /* MAM line always on one line */
   font-weight: 500;
   letter-spacing: 0.005em;
   color: var(--headline);
