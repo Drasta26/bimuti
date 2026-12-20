@@ -447,3 +447,5 @@ footer .promise > span { white-space: nowrap; }
   .hero { flex: 2 1 auto; }
   footer { flex: 1 1 auto; align-content: end; }
 }
+/* About: the four roles always on one line, scaling down on narrow phones */
+.doc .roles { display: inline-block; white-space: nowrap; font-size: min(1rem, 3.2vw); letter-spacing: -0.01em; }
