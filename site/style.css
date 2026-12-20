@@ -413,3 +413,19 @@ footer { animation-delay: 0.16s; }
   .mark { width: 40px; height: 40px; }
   #share, .contact { width: 36px; height: 36px; }
 }
+
+/* Phones and tablets: logo row at the top, the MAM line and subtitle sit in the
+   middle of the space above the apps, and the privacy chips sit just above the tagline. */
+@media (max-width: 899px) {
+  .hero { flex: 1; display: flex; flex-direction: column; }
+  .hero .lead { margin-top: auto; }
+  .hero .sub { margin-bottom: auto; padding-bottom: 8px; }
+}
+footer .promise { margin: 0 auto 8px; justify-content: center; }
+footer .promise > span { white-space: nowrap; }
+@media (max-width: 440px) { footer .promise { flex-wrap: nowrap; gap: 5px; } }
+@media (max-width: 360px) {
+  footer .promise { gap: 3px; }
+  footer .promise > span { padding: 4px 6px 4px 5px; gap: 3px; font-size: 0.7rem; }
+  footer .promise svg { width: 12px; height: 12px; }
+}
