@@ -395,3 +395,15 @@ footer { animation-delay: 0.16s; }
 
 /* "RentUK: Built with AI" must stay on one line beside the Open button on every phone */
 .app-text .fit1 { font-size: clamp(0.68rem, 3.4vw, 0.92rem); }
+
+/* ---- About page ---- */
+.doc h2 { margin: 22px 0 8px; padding-top: 14px; border-top: 1px solid var(--line); font-size: 1.1rem; color: var(--headline); letter-spacing: -0.01em; }
+.doc ul { margin: 0 0 8px; padding-left: 1.2em; }
+.doc li { margin: 0 0 6px; line-height: 1.5; }
+.doc .why { margin-top: 22px; padding-top: 14px; border-top: 1px solid var(--line); }
+.doc .tagline { margin: 4px 0 8px; }
+/* Small phones: keep the logo, name and three round buttons on one line */
+@media (max-width: 360px) {
+  .hero .brand { gap: 8px; }
+  #share, .contact { width: 40px; height: 40px; margin-left: 0; }
+}
