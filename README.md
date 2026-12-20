@@ -4,11 +4,11 @@ Home page for Bimuti apps. **Your app. Your data. Your choice.**
 
 Bimuti comes from *vimukti* (विमुक्ति): freedom.
 
-- `site/` is the whole website: plain HTML and CSS, plus two tiny scripts (`share.js` for the Share button, `pema-gate.js` for the PeMA beta code). No cookies, trackers, outside scripts or fonts.
+- `site/` is the whole website: plain HTML and CSS, plus three tiny scripts (`share.js` for the Share button, `pema-gate.js` for the PeMA beta code, `motion.js` for the gentle background depth). No cookies, trackers, outside scripts or fonts.
 - `site/share.png` is the link preview image shown when the page is shared; `site/404.html` is the friendly "page not found" page.
-- Works on one screen from 320x568 phones up to desktop; respects dark mode, larger text and reduced motion.
-- Security headers (HSTS, nosniff, no framing, no-referrer, Permissions-Policy, COOP) are added by a Cloudflare response-header rule for bimuti.com, www and rentuk, with traffic proxied through Cloudflare (SSL Full strict, TLS 1.2+). `site/_headers` is kept as a record of the same list; GitHub Pages itself ignores it. Each page also sets its own Content Security Policy.
-- `site/privacy.html` is the plain-English privacy page; `site/sitemap.xml`, `site/robots.txt` and `site/manifest.webmanifest` help search engines and phones.
+- Works on one screen from 320x568 phones up to desktop; always uses the light theme; respects larger text and reduced motion.
+- Security headers (HSTS, nosniff, no framing, no-referrer, Permissions-Policy) are added by a Cloudflare response-header rule for bimuti.com, www and rentuk, with traffic proxied through Cloudflare (SSL Full strict, TLS 1.2+). `site/_headers` is kept as a record of the same list; GitHub Pages itself ignores it. Each page also sets its own Content Security Policy.
+- `site/privacy.html` is the plain-English privacy page; `site/about.html` is the founder page, opened from the person icon in the header; `site/sitemap.xml`, `site/robots.txt` and `site/manifest.webmanifest` help search engines and phones.
 - `site/pema-gate.js` checks the PeMA beta code on the visitor's device (a light gate for testers, not security).
 - Each app lives on its own sub-address (for example `rentuk.bimuti.com`), so each app's on-device data stays separate.
 
