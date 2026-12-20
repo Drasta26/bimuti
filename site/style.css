@@ -45,16 +45,16 @@ body {
 /* ---- Living scene: silk and light, moving slowly front and back ---- */
 .scene, .aurora:not(.layer) { position: fixed; inset: 0; z-index: -1; pointer-events: none; overflow: hidden; }
 .layer { position: absolute; inset: -8%; will-change: transform; transition: transform 1.2s cubic-bezier(.2, .7, .2, 1); }
-.layer.l1 { transform: translate3d(calc(var(--px, 0) * 34px), calc(var(--py, 0) * 28px), 0); }
-.layer.l2 { transform: translate3d(calc(var(--px, 0) * -90px), calc(var(--py, 0) * -70px), 0); }
+.layer.l1 { transform: translate3d(calc(var(--px, 0) * 48px), calc(var(--py, 0) * 40px), 0); }
+.layer.l2 { transform: translate3d(calc(var(--px, 0) * -130px), calc(var(--py, 0) * -100px), 0); }
 
 /* Parallax: a slow, smooth "camera" glide. Every layer follows the same path at the same
    pace, but the far layer travels a little and the near layer travels further, so the eye
    reads depth. Same glide on every page. Movement only; colours unchanged. */
 .layer, .aurora:not(.layer) { animation: camera 26s linear infinite, zoom 12s ease-in-out infinite alternate; }
 .aurora:not(.layer) { overflow: visible; } /* no hard edge while it glides */
-.layer.l1 { --amp: 12vmax; --zoom: 1.14; animation-duration: 38s, 15s; }
-.layer.l2, .aurora:not(.layer) { --amp: 32vmax; --zoom: 1.4; }
+.layer.l1 { --amp: 16vmax; --zoom: 1.14; animation-duration: 38s, 15s; }
+.layer.l2, .aurora:not(.layer) { --amp: 38vmax; --zoom: 1.45; }
 /* Front and back: near layer swells towards you more than the far one */
 @keyframes zoom { from { scale: 1; } to { scale: var(--zoom); } }
 @keyframes camera {
@@ -407,4 +407,9 @@ footer { animation-delay: 0.16s; }
 @media (max-width: 360px) {
   .hero .brand { gap: 8px; }
   #share, .contact { width: 40px; height: 40px; margin-left: 0; }
+}
+@media (max-width: 300px) {
+  .hero .brand { gap: 6px; }
+  .mark { width: 40px; height: 40px; }
+  #share, .contact { width: 36px; height: 36px; }
 }
