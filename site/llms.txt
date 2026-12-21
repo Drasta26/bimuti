@@ -1,0 +1,16 @@
+# Bimuti
+
+> Bimuti (bimuti.com) makes beautiful, useful and simple apps for medicines, AI and mind (MAM). Private, no trackers, transparent. Your app. Your data. Your choice.
+
+## Apps
+- [RentUK](https://rentuk.bimuti.com/): property admin for UK landlords.
+- PeMA: personal mindfulness. In beta.
+- MedMan: medicines app. In progress.
+
+## Pages
+- [Home](https://bimuti.com/): the apps and the privacy promise.
+- [About the founder](https://bimuti.com/about.html): Dr Asta Ratna Prajapati (Drasta), pharmacist, researcher, AI builder and mindfulness guide.
+- [Privacy](https://bimuti.com/privacy.html): no cookies, no trackers, no accounts.
+
+## Contact
+- contact@bimuti.com
