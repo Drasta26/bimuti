@@ -394,8 +394,6 @@ footer { animation-delay: 0.16s; }
   color: transparent; -webkit-text-fill-color: transparent; }
 .go .gt { background-image: var(--btn-text); }
 
-/* "RentUK: Built with AI" must stay on one line beside the Open button on every phone */
-.app-text .fit1 { font-size: clamp(0.68rem, 3.4vw, 0.92rem); }
 
 /* ---- About page ---- */
 .doc h2 { margin: 22px 0 8px; padding-top: 14px; border-top: 1px solid var(--line); font-size: 1.1rem; color: var(--headline); letter-spacing: -0.01em; }
