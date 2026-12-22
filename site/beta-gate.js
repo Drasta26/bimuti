@@ -1,11 +1,14 @@
-// PeMA beta gate: the code is today's date as ddmmyy (UK time, or the visitor's own date).
+// Beta gate for PeMA and PillPal: the code is today's date as ddmmyy (UK time, or the visitor's own date).
 // A light gate for testers, not a password: nothing is sent or stored by this page.
 (function () {
   'use strict';
-  var PEMA_URL = 'https://pema.bimuti.com/';
-  var open = document.getElementById('pema-open');
-  var dlg = document.getElementById('pema-gate');
-  if (!open || !dlg || typeof dlg.showModal !== 'function') return;
+  var APPS = {
+    'pema-open': { name: 'PeMA', url: 'https://pema.bimuti.com/', icon: 'gate-icon-pema' },
+    'pillpal-open': { name: 'PillPal', url: 'https://pillpal.bimuti.com/', icon: 'gate-icon-pillpal' }
+  };
+  var app = null;
+  var dlg = document.getElementById('beta-gate');
+  if (!dlg || typeof dlg.showModal !== 'function') return;
   var form = document.getElementById('gate-form');
   var input = document.getElementById('gate-code');
   var msg = document.getElementById('gate-msg');
@@ -18,10 +21,17 @@
     return parts.day + parts.month + parts.year;
   }
 
-  open.addEventListener('click', function () {
+  function openGate(chosen) {
+    app = chosen;
+    Object.keys(APPS).forEach(function (id) { document.getElementById(APPS[id].icon).hidden = APPS[id] !== app; });
+    document.getElementById('gate-title').textContent = app.name + ' beta';
+    document.getElementById('gate-go-text').textContent = 'Open ' + app.name;
     input.value = ''; msg.textContent = ''; input.removeAttribute('aria-invalid');
     dlg.showModal();
     input.focus();
+  }
+  Object.keys(APPS).forEach(function (id) {
+    document.getElementById(id).addEventListener('click', function () { openGate(APPS[id]); });
   });
   document.getElementById('gate-cancel').addEventListener('click', function () { dlg.close(); });
   dlg.addEventListener('click', function (e) { if (e.target === dlg) dlg.close(); });
@@ -31,7 +41,7 @@
     e.preventDefault();
     var code = input.value;
     var ok = code.length === 6 && (code === ddmmyy('Europe/London') || code === ddmmyy());
-    if (ok) { msg.textContent = 'Opening PeMA…'; window.location.href = PEMA_URL; return; }
+    if (ok) { msg.textContent = 'Opening ' + app.name + '…'; window.location.href = app.url; return; }
     input.setAttribute('aria-invalid', 'true');
     msg.textContent = code.length < 6 ? 'Please enter all 6 digits.' : 'That code is not right. Please try again.';
     input.select();
