@@ -1,5 +1,6 @@
 // Beta gate for PeMA and PillPal: the code is today's date as ddmmyy (UK time, or the visitor's own date).
-// A light gate for testers, not a password: nothing is sent or stored by this page.
+// A light gate for testers, not a password: nothing is stored by this page. The code is passed to the app in the
+// part of the address after #, which browsers never send over the network, so the app does not ask again.
 (function () {
   'use strict';
   var APPS = {
@@ -41,7 +42,7 @@
     e.preventDefault();
     var code = input.value;
     var ok = code.length === 6 && (code === ddmmyy('Europe/London') || code === ddmmyy());
-    if (ok) { msg.textContent = 'Opening ' + app.name + '…'; window.location.href = app.url; return; }
+    if (ok) { msg.textContent = 'Opening ' + app.name + '…'; window.location.href = app.url + '#beta=' + code; return; }
     input.setAttribute('aria-invalid', 'true');
     msg.textContent = code.length < 6 ? 'Please enter all 6 digits.' : 'That code is not right. Please try again.';
     input.select();
