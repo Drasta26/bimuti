@@ -22,4 +22,17 @@ const cases = {
   'rentuk+pema': ['difference between RentUK and PeMA'],
 };
 for (const [id, qs] of Object.entries(cases)) for (const q of qs) assert.equal(answer(q).id, id, q);
+// Every answer has a recording made from its current text. After recording a changed answer again,
+// run: node ask.test.js --recorded
+const fs = require('node:fs'), crypto = require('node:crypto');
+const said = {};
+for (const [id, qs] of Object.entries({ ...cases, killswitch: ['killswitch'], source: ['is it open source'], account: ['do I need to install it'], thanks: ['thank you'] }))
+  if (!id.includes('+')) { const a = answer(qs[0]); assert.equal(a.id, id); said[id] = crypto.createHash('sha256').update(a.say).digest('hex').slice(0, 12); }
+const list = __dirname + '/ask.recorded.json';
+if (process.argv.includes('--recorded')) fs.writeFileSync(list, JSON.stringify(said, null, 2) + '\n');
+const recorded = JSON.parse(fs.readFileSync(list, 'utf8'));
+for (const id of Object.keys(said)) {
+  assert.ok(fs.existsSync(`${__dirname}/site/voice/${id}.mp3`), `no recording for ${id}`);
+  assert.equal(recorded[id], said[id], `the ${id} answer changed: record it again`);
+}
 console.log('All Ask Bimuti AI checks passed.');

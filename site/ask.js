@@ -1,6 +1,8 @@
 // Ask Bimuti AI: ready-made answers about Bimuti and its apps.
 // Runs only on this device. Nothing typed here is sent or stored, and no AI model is called.
 // Speaking uses the browser's own speech-to-text, which may send the sound to the browser's maker (see privacy.html).
+// Spoken answers are recordings in site/voice/, made in advance with an AI copy of Drasta's own voice (ElevenLabs).
+// If you change an answer's text, record it again: ask.test.js fails until you do.
 // To change an answer, edit the text in TOPICS below. Facts come from this site and each app's own page.
 (function () {
   'use strict';
@@ -94,10 +96,35 @@
     log.appendChild(m);
     return m;
   }
-  function ask(text) {
+
+  // Spoken answers: one player, so only one answer is ever heard at a time.
+  var player = new Audio();
+  var playing = null; // { btn, queue }
+  function label(btn, on) { btn.textContent = on ? '■ Stop' : '▶ Listen'; btn.setAttribute('aria-pressed', on ? 'true' : 'false'); }
+  function quiet() { if (playing) { label(playing.btn, false); playing = null; } player.pause(); }
+  function next() {
+    if (!playing) return;
+    var id = playing.queue.shift();
+    if (!id) { quiet(); return; }
+    var mine = playing;
+    player.muted = false;
+    player.src = 'voice/' + id + '.mp3?v=1';
+    player.play().catch(function () { if (playing === mine) quiet(); }); // blocked by the browser: the Listen button is still there
+  }
+  function listen(btn, id) { quiet(); playing = { btn: btn, queue: id.split('+') }; label(btn, true); next(); }
+  player.addEventListener('ended', next);
+
+  function ask(text, aloud) {
+    quiet();
     var q = add('ask-u', text);
     var a = answer(text);
-    add('ask-a', a.say, a.links);
+    var m = add('ask-a', a.say, a.links);
+    var btn = el('button', 'ask-listen');
+    btn.type = 'button';
+    label(btn, false);
+    btn.addEventListener('click', function () { if (playing && playing.btn === btn) quiet(); else listen(btn, a.id); });
+    m.appendChild(btn);
+    if (aloud) listen(btn, a.id);
     log.scrollTop = q.offsetTop - log.offsetTop - 8; // show the question, then the start of its answer
   }
   var root = document.documentElement;
@@ -117,7 +144,7 @@
     if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) input.focus();
     else document.getElementById('ask-close').focus();
   });
-  dlg.addEventListener('close', function () { root.classList.remove('ask-lock'); stopListening(); });
+  dlg.addEventListener('close', function () { root.classList.remove('ask-lock'); stopListening(); quiet(); });
   document.getElementById('ask-close').addEventListener('click', function () { dlg.close(); });
   dlg.addEventListener('click', function (e) { if (e.target === dlg) dlg.close(); });
   form.addEventListener('submit', function (e) {
@@ -144,6 +171,11 @@
   mic.hidden = false;
   mic.addEventListener('click', function () {
     if (rec) { rec.stop(); return; } // finish: use what was heard so far
+    quiet();
+    // Phones only allow sound that starts from a tap, so wake the player silently now for the answer later.
+    player.muted = true;
+    player.src = 'voice/hello.mp3?v=1';
+    player.play().then(function () { if (!playing) player.pause(); }).catch(function () {});
     var r = new Speech();
     var heard = '', problem = '';
     r.lang = 'en-GB';
@@ -161,7 +193,7 @@
     r.onend = function () {
       if (rec !== r) return; // closed or replaced by typing
       micOff();
-      if (heard && !problem) { say(''); input.value = ''; ask(heard); }
+      if (heard && !problem) { say(''); input.value = ''; ask(heard, true); }
       else say(problem || "I didn't hear anything. Please tap the microphone and try again.");
     };
     try { r.start(); } catch (err) { say("Speaking isn't working right now. Please type your question."); return; }
