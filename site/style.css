@@ -260,12 +260,12 @@ footer { text-align: center; display: grid; gap: 6px; justify-items: center; }
 #share.copied .i-done { display: block; }
 #share svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 
-/* ---- PeMA beta code ---- */
-#pema-gate {
+/* ---- Beta code (PeMA and PillPal) ---- */
+#beta-gate {
   width: min(340px, calc(100vw - 32px)); padding: 0; border: 1px solid var(--line); border-radius: var(--radius);
   background: var(--bg); color: var(--text); box-shadow: 0 30px 60px -20px rgba(42, 16, 54, 0.5);
 }
-#pema-gate::backdrop { background: rgba(42, 16, 54, 0.45); -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); }
+#beta-gate::backdrop { background: rgba(42, 16, 54, 0.45); -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); }
 #gate-form { display: grid; justify-items: center; gap: 10px; padding: 22px 20px 20px; text-align: center; }
 #gate-form h2 { margin: 2px 0 0; font-size: 1.3rem; letter-spacing: -0.01em; }
 .gate-help { margin: 0; color: var(--muted); font-size: 0.95rem; }
@@ -450,8 +450,21 @@ footer .promise > span { white-space: nowrap; }
 
 /* MedMan card: the medicines apps sit in a row under its name */
 .suite { flex-wrap: wrap; row-gap: 10px; }
-.suite-apps { flex: 1 0 100%; display: flex; align-items: center; gap: 12px; min-width: 0; }
-.suite .go { text-decoration: none; }
+.suite-apps { flex: 1 0 100%; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; min-width: 0; }
+.suite .go { border: 0; font-family: inherit; cursor: pointer; white-space: nowrap; }
 .suite .go:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
 .suite-soon { color: var(--muted); font-size: 0.92rem; font-weight: 600; white-space: nowrap; }
-@media (max-width: 360px) { .suite { row-gap: 6px; } .suite-soon { font-size: 0.85rem; } }
+#gate-icon-pillpal { border-radius: 15px; }
+#beta-gate [hidden] { display: none; }
+@media (max-width: 480px), (min-width: 900px) and (max-width: 1100px) {
+  .suite-apps { column-gap: 10px; }
+  .suite .go { padding: 0 14px; font-size: 0.92rem; }
+  .suite .go svg { display: none; }
+  .suite-soon { font-size: 0.86rem; }
+}
+@media (max-width: 374px) {
+  .suite { row-gap: 6px; }
+  .suite-apps { column-gap: 8px; }
+  .suite .go { padding: 0 9px; font-size: 0.8rem; }
+  .suite-soon { font-size: 0.75rem; }
+}

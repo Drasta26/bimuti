@@ -6,7 +6,7 @@
 - [RentUK](https://rentuk.bimuti.com/): property admin for UK landlords.
 - PeMA: personal mindfulness. In beta.
 - MedMan: medicines apps.
-  - [PillPal](https://pillpal.bimuti.com/): medicine reminder and record.
+  - [PillPal](https://pillpal.bimuti.com/): medicine reminder and record. In beta.
   - MedSwitch: in progress.
 
 ## Pages

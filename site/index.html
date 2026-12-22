@@ -32,10 +32,10 @@
     <meta name="twitter:description" content="Beautiful, Useful and Simple apps. No accounts. No trackers.">
     <meta name="twitter:image" content="https://bimuti.com/share.png?v=2">
     <!-- Search engine summary (data only, never run as code) -->
-    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://bimuti.com/#site","url":"https://bimuti.com/","name":"Bimuti","inLanguage":"en-GB","description":"Beautiful, useful and simple apps for medicines, AI and mind.","slogan":"Your app. Your data. Your choice.","publisher":{"@id":"https://bimuti.com/#org"}},{"@type":"Organization","@id":"https://bimuti.com/#org","name":"Bimuti","url":"https://bimuti.com/","logo":"https://bimuti.com/icon-512.png","email":"contact@bimuti.com","founder":{"@id":"https://bimuti.com/about.html#person"},"sameAs":["https://github.com/Drasta26/bimuti"]},{"@type":"ItemList","name":"Bimuti apps","itemListElement":[{"@type":"ListItem","position":1,"item":{"@type":"SoftwareApplication","name":"RentUK","url":"https://rentuk.bimuti.com/","applicationCategory":"BusinessApplication","operatingSystem":"Web","description":"Property admin for UK landlords."}},{"@type":"ListItem","position":2,"item":{"@type":"SoftwareApplication","name":"PeMA","applicationCategory":"LifestyleApplication","operatingSystem":"Web","description":"Personal mindfulness. In beta."}},{"@type":"ListItem","position":3,"item":{"@type":"SoftwareApplication","name":"PillPal","url":"https://pillpal.bimuti.com/","applicationCategory":"HealthApplication","operatingSystem":"Web","description":"Medicine reminder and record. Part of MedMan."}},{"@type":"ListItem","position":4,"item":{"@type":"SoftwareApplication","name":"MedSwitch","applicationCategory":"HealthApplication","operatingSystem":"Web","description":"Part of MedMan. In progress."}}]}]}</script>
-    <link rel="stylesheet" href="style.css?v=17">
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://bimuti.com/#site","url":"https://bimuti.com/","name":"Bimuti","inLanguage":"en-GB","description":"Beautiful, useful and simple apps for medicines, AI and mind.","slogan":"Your app. Your data. Your choice.","publisher":{"@id":"https://bimuti.com/#org"}},{"@type":"Organization","@id":"https://bimuti.com/#org","name":"Bimuti","url":"https://bimuti.com/","logo":"https://bimuti.com/icon-512.png","email":"contact@bimuti.com","founder":{"@id":"https://bimuti.com/about.html#person"},"sameAs":["https://github.com/Drasta26/bimuti"]},{"@type":"ItemList","name":"Bimuti apps","itemListElement":[{"@type":"ListItem","position":1,"item":{"@type":"SoftwareApplication","name":"RentUK","url":"https://rentuk.bimuti.com/","applicationCategory":"BusinessApplication","operatingSystem":"Web","description":"Property admin for UK landlords."}},{"@type":"ListItem","position":2,"item":{"@type":"SoftwareApplication","name":"PeMA","applicationCategory":"LifestyleApplication","operatingSystem":"Web","description":"Personal mindfulness. In beta."}},{"@type":"ListItem","position":3,"item":{"@type":"SoftwareApplication","name":"PillPal","url":"https://pillpal.bimuti.com/","applicationCategory":"HealthApplication","operatingSystem":"Web","description":"Medicine reminder and record. Part of MedMan. In beta."}},{"@type":"ListItem","position":4,"item":{"@type":"SoftwareApplication","name":"MedSwitch","applicationCategory":"HealthApplication","operatingSystem":"Web","description":"Part of MedMan. In progress."}}]}]}</script>
+    <link rel="stylesheet" href="style.css?v=18">
     <script src="share.js" defer></script>
-    <script src="pema-gate.js" defer></script>
+    <script src="beta-gate.js" defer></script>
     <script src="motion.js" defer></script>
 </head>
 <body>
@@ -67,7 +67,7 @@
                 <img src="apps/medman.svg" alt="" width="56" height="56">
                 <span class="app-text"><b>MedMan</b></span>
                 <div class="suite-apps">
-                    <a class="go" href="https://pillpal.bimuti.com/"><span class="gt">PillPal</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a>
+                    <button type="button" class="go" id="pillpal-open" aria-haspopup="dialog"><span class="gt">PillPal (beta)</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
                     <span class="suite-soon">MedSwitch (in progress)</span>
                 </div>
             </div>
@@ -94,16 +94,17 @@
         </footer>
     </main>
 
-    <dialog id="pema-gate" aria-labelledby="gate-title">
+    <dialog id="beta-gate" aria-labelledby="gate-title">
         <form id="gate-form" novalidate>
-            <span class="emoji-icon" aria-hidden="true">🧘</span>
+            <span class="emoji-icon" id="gate-icon-pema" aria-hidden="true">🧘</span>
+            <img id="gate-icon-pillpal" src="apps/pillpal.png" alt="" width="56" height="56" hidden>
             <h2 id="gate-title">PeMA beta</h2>
             <p class="gate-help" id="gate-help">Enter today's 6-digit beta code.</p>
             <input id="gate-code" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="6" autocomplete="off" spellcheck="false" aria-label="Beta code" aria-describedby="gate-help gate-msg">
             <p class="gate-msg" id="gate-msg" role="alert"></p>
             <div class="gate-actions">
                 <button type="button" class="gate-cancel" id="gate-cancel">Cancel</button>
-                <button type="submit" class="go gate-go"><span class="gt">Open PeMA</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+                <button type="submit" class="go gate-go"><span class="gt" id="gate-go-text">Open PeMA</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
             </div>
         </form>
     </dialog>
