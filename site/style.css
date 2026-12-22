@@ -519,8 +519,8 @@ footer .promise { max-width: 100%; }
 
 /* ---- Ask Bimuti AI ---- */
 .ask-open { border: 0; font-family: inherit; cursor: pointer; margin: 0; }
-/* Phones: only as wide as its words, in the centre */
-@media (max-width: 899px) { .ask-open { display: flex; width: fit-content; margin: 0 auto; } }
+/* Only as wide as its words, in the centre */
+.ask-open { display: flex; width: fit-content; margin: 0 auto; }
 .ask-open[hidden], #ask-mic[hidden] { display: none; }
 .ask-open:focus-visible, #ask button:focus-visible, #ask a:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
 /* While the window is open the page behind stays completely still */
