@@ -33,11 +33,11 @@
     <meta name="twitter:image" content="https://bimuti.com/share.png?v=2">
     <!-- Search engine summary (data only, never run as code) -->
     <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://bimuti.com/#site","url":"https://bimuti.com/","name":"Bimuti","inLanguage":"en-GB","description":"Beautiful, useful and simple apps for medicines, AI and mind.","slogan":"Your app. Your data. Your choice.","publisher":{"@id":"https://bimuti.com/#org"}},{"@type":"Organization","@id":"https://bimuti.com/#org","name":"Bimuti","url":"https://bimuti.com/","logo":"https://bimuti.com/icon-512.png","email":"contact@bimuti.com","founder":{"@id":"https://bimuti.com/about.html#person"},"sameAs":["https://github.com/Drasta26/bimuti"]},{"@type":"ItemList","name":"Bimuti apps","itemListElement":[{"@type":"ListItem","position":1,"item":{"@type":"SoftwareApplication","name":"RentUK","url":"https://rentuk.bimuti.com/","applicationCategory":"BusinessApplication","operatingSystem":"Web","description":"Property admin for UK landlords."}},{"@type":"ListItem","position":2,"item":{"@type":"SoftwareApplication","name":"PeMA","applicationCategory":"LifestyleApplication","operatingSystem":"Web","description":"Personal mindfulness. In beta."}},{"@type":"ListItem","position":3,"item":{"@type":"SoftwareApplication","name":"PillPal","url":"https://pillpal.bimuti.com/","applicationCategory":"HealthApplication","operatingSystem":"Web","description":"Medicine reminder and record. Part of MedMan. In beta."}},{"@type":"ListItem","position":4,"item":{"@type":"SoftwareApplication","name":"MedSwitch","applicationCategory":"HealthApplication","operatingSystem":"Web","description":"Part of MedMan. In progress."}}]}]}</script>
-    <link rel="stylesheet" href="style.css?v=20">
+    <link rel="stylesheet" href="style.css?v=21">
     <script src="share.js" defer></script>
     <script src="beta-gate.js" defer></script>
     <script src="motion.js" defer></script>
-    <script src="ask.js" defer></script>
+    <script src="ask.js?v=2" defer></script>
 </head>
 <body>
     <div class="scene" aria-hidden="true">
@@ -113,24 +113,18 @@
 
     <dialog id="ask" aria-labelledby="ask-title">
         <div class="ask-head">
+            <span class="mark" aria-hidden="true"><svg viewBox="0 0 64 64"><path class="ring" d="M43.5 23.5a15 15 0 1 1-23 0"/><circle class="seed" cx="32" cy="16" r="5"/></svg></span>
             <h2 id="ask-title">Ask Bimuti AI</h2>
-            <button type="button" id="ask-close" aria-label="Close">×</button>
+            <button type="button" id="ask-close" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
         </div>
         <p class="ask-note">Ready-made answers from our websites, not a live AI chat. What you type stays on your device. No health advice.</p>
         <div id="ask-log" role="log" aria-live="polite" tabindex="0" aria-label="Questions and answers">
             <div class="ask-m ask-a">Hello! Ask me about Bimuti, RentUK, PeMA, PillPal or MedSwitch.</div>
         </div>
-        <div id="ask-chips" role="group" aria-label="Common questions">
-            <button type="button" data-q="What is Bimuti?">Bimuti</button>
-            <button type="button" data-q="What is RentUK?">RentUK</button>
-            <button type="button" data-q="What is PeMA?">PeMA</button>
-            <button type="button" data-q="What is PillPal?">PillPal</button>
-            <button type="button" data-q="What is MedSwitch?">MedSwitch</button>
-            <button type="button" data-q="Is my data private?">Privacy</button>
-            <button type="button" data-q="How do I contact you?">Contact</button>
-        </div>
+        <p class="ask-status" id="ask-status" role="status"></p>
         <form id="ask-form" novalidate>
             <input id="ask-in" type="text" maxlength="300" autocomplete="off" placeholder="Type your question" aria-label="Your question">
+            <button type="button" id="ask-mic" aria-label="Ask by speaking" title="Ask by speaking" aria-pressed="false" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3"/></svg></button>
             <button type="submit" class="go"><span class="gt">Ask</span></button>
         </form>
     </dialog>

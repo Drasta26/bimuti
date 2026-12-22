@@ -1,5 +1,6 @@
 // Ask Bimuti AI: ready-made answers about Bimuti and its apps.
 // Runs only on this device. Nothing typed here is sent or stored, and no AI model is called.
+// Speaking uses the browser's own speech-to-text, which may send the sound to the browser's maker (see privacy.html).
 // To change an answer, edit the text in TOPICS below. Facts come from this site and each app's own page.
 (function () {
   'use strict';
@@ -31,7 +32,7 @@
     beta: { find: /\b(beta|codes?|testers?|early access)\b/,
       say: "PeMA and PillPal are in beta, so each asks for a 6-digit beta code when you open it from this page. To ask about joining the beta, please email us.", links: [MAIL] },
     privacy: { find: /\b(privacy|private|data|track\w*|cookies?|gdpr|secure|security|stored?|analytics|adverts?|ads)\b/,
-      say: "This website has no cookies, trackers, adverts or accounts. What you type in this box stays on your device. In our apps, what you enter stays on your device too, except in optional AI features (the RentUK chat, and PeMA's personalised sessions and Ask page). Those send the words you type through our small relay to Anthropic, the maker of Claude, to get an answer. The relay does not log or store them.", links: [PRIV] },
+      say: "This website has no cookies, trackers, adverts or accounts. What you type in this box stays on your device. If you speak, your browser turns it into text and may use its maker's service to do that. In our apps, what you enter stays on your device too, except in optional AI features (the RentUK chat, and PeMA's personalised sessions and Ask page). Those send the words you type through our small relay to Anthropic, the maker of Claude, to get an answer. The relay does not log or store them.", links: [PRIV] },
     human: { find: /\b(contact|e-?mail|human|person|someone|support|complain\w*|complaint|bug|broken|not working|doesn'?t work|problem|phone number|call you|feedback|help me)\b/,
       say: "I'm sorry if something isn't right. The best way to reach us is by email, and we use your address and message only to reply.", links: [MAIL] },
     founder: { find: /\b(founder|founded|owner|drasta|asta|prajapati|who (made|makes|built|runs|owns|created|is behind)|ceo|creator)\b/,
@@ -99,15 +100,76 @@
     add('ask-a', a.say, a.links);
     log.scrollTop = q.offsetTop - log.offsetTop - 8; // show the question, then the start of its answer
   }
-  open.addEventListener('click', function () { dlg.showModal(); input.focus(); });
+  var root = document.documentElement;
+  var view = window.visualViewport;
+  // Phones: keep the window exactly in the visible area, also when the keyboard is up.
+  function fit() {
+    if (!dlg.open || !view || view.scale > 1.01) return;
+    dlg.style.setProperty('--ask-top', view.offsetTop + 'px');
+    dlg.style.setProperty('--ask-height', view.height + 'px');
+  }
+  if (view) { view.addEventListener('resize', fit); view.addEventListener('scroll', fit); }
+  open.addEventListener('click', function () {
+    dlg.showModal();
+    root.classList.add('ask-lock');
+    fit();
+    // Touch screens: don't pop the keyboard up until the visitor taps the box.
+    if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) input.focus();
+    else document.getElementById('ask-close').focus();
+  });
+  dlg.addEventListener('close', function () { root.classList.remove('ask-lock'); stopListening(); });
   document.getElementById('ask-close').addEventListener('click', function () { dlg.close(); });
   dlg.addEventListener('click', function (e) { if (e.target === dlg) dlg.close(); });
-  document.getElementById('ask-chips').addEventListener('click', function (e) { if (e.target.tagName === 'BUTTON') ask(e.target.getAttribute('data-q')); });
   form.addEventListener('submit', function (e) {
     e.preventDefault();
     var text = input.value.trim();
     if (!text) return;
+    stopListening();
+    say('');
     input.value = '';
     ask(text);
+  });
+
+  // 4. Ask by speaking. The button shows only where the browser supports it and the site is allowed the microphone.
+  var mic = document.getElementById('ask-mic');
+  var status = document.getElementById('ask-status');
+  var Speech = window.SpeechRecognition || window.webkitSpeechRecognition;
+  var policy = document.permissionsPolicy || document.featurePolicy;
+  var rec = null;
+  var LISTENING = 'Listening… tap the microphone to stop.';
+  function say(text) { status.textContent = text; }
+  function micOff() { rec = null; mic.classList.remove('on'); mic.setAttribute('aria-pressed', 'false'); mic.setAttribute('aria-label', 'Ask by speaking'); }
+  function stopListening() { if (rec) { var r = rec; micOff(); say(''); r.abort(); } }
+  if (!Speech || (policy && policy.allowsFeature && !policy.allowsFeature('microphone'))) return;
+  mic.hidden = false;
+  mic.addEventListener('click', function () {
+    if (rec) { rec.stop(); return; } // finish: use what was heard so far
+    var r = new Speech();
+    var heard = '', problem = '';
+    r.lang = 'en-GB';
+    r.interimResults = true;
+    r.onresult = function (e) {
+      if (rec !== r) return;
+      heard = Array.prototype.map.call(e.results, function (x) { return x[0].transcript; }).join(' ').trim().slice(0, 300);
+      input.value = heard;
+    };
+    r.onerror = function (e) {
+      problem = e.error === 'not-allowed' || e.error === 'service-not-allowed' ? 'The microphone is blocked. Please allow it in your browser, or type your question.'
+        : e.error === 'no-speech' ? "I didn't hear anything. Please tap the microphone and try again."
+        : "Speaking isn't working right now. Please type your question.";
+    };
+    r.onend = function () {
+      if (rec !== r) return; // closed or replaced by typing
+      micOff();
+      if (heard && !problem) { say(''); input.value = ''; ask(heard); }
+      else say(problem || "I didn't hear anything. Please tap the microphone and try again.");
+    };
+    try { r.start(); } catch (err) { say("Speaking isn't working right now. Please type your question."); return; }
+    rec = r;
+    input.value = '';
+    mic.classList.add('on');
+    mic.setAttribute('aria-pressed', 'true');
+    mic.setAttribute('aria-label', 'Stop listening');
+    say(LISTENING);
   });
 })();
