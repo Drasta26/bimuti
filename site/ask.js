@@ -108,7 +108,7 @@
     if (!id) { quiet(); return; }
     var mine = playing;
     player.muted = false;
-    player.src = 'voice/' + id + '.mp3?v=2';
+    player.src = 'voice/' + id + '.mp3?v=3';
     player.play().catch(function () { if (playing === mine) quiet(); }); // blocked by the browser: the Listen button is still there
   }
   function listen(btn, id) { quiet(); playing = { btn: btn, queue: id.split('+') }; label(btn, true); next(); }
@@ -174,7 +174,7 @@
     quiet();
     // Phones only allow sound that starts from a tap, so wake the player silently now for the answer later.
     player.muted = true;
-    player.src = 'voice/hello.mp3?v=2';
+    player.src = 'voice/hello.mp3?v=3';
     player.play().then(function () { if (!playing) player.pause(); }).catch(function () {});
     var r = new Speech();
     var heard = '', problem = '';
