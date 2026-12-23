@@ -27,8 +27,10 @@
       say: "PillPal is a kind, private medicine reminder and record. Tick each dose, see when you took it, get reminders and a supply countdown. It is free with no sign-up, and your medicines stay on your phone. PillPal is not a medical device and does not give medical advice. It is part of MedMan and in beta, so it asks for a beta code." },
     medswitch: { find: /\bmed(s|icine|ication)?[ -]?switch\w*\b/,
       say: "MedSwitch is being built to support healthcare professionals with switches between mental health medicines. It is part of MedMan, Bimuti's medicines apps. It is still in progress, so it isn't open to use yet." },
-    medman: { find: /\bmed[ -]?man\b/,
-      say: "MedMan is Bimuti's family of medicines apps. It has two: PillPal, a medicine reminder and record (in beta), and MedSwitch, for switches between mental health medicines (in progress)." },
+    medswot: { find: /\bmed[ -]?swot\w*\b/, silent: true, // no recording yet
+      say: "MedSwot is a free pharmacy game for students, trainees and pharmacists. Treat patients from the inside, check a daily shift of prescriptions, or find the mystery medicine. It was made with AI, for education and fun only, and may contain errors. It is part of MedMan. No sign-up and no adverts.", links: [['Open MedSwot', 'https://medswot.bimuti.com/']] },
+    medman: { find: /\bmed[ -]?man\b/, silent: true, // the recording still says two apps
+      say: "MedMan is Bimuti's family of medicines apps. It has three: PillPal, a medicine reminder and record (in beta), MedSwot, a pharmacy game, and MedSwitch, for switches between mental health medicines (in progress)." },
     killswitch: { find: /\bkill[ -]?switch\b/,
       say: "KillSwitch is an AI agent listed among Bimuti's projects on the founder page. This website has no more detail on it yet. Please email us to find out more.", links: [ABOUT, MAIL] },
     beta: { find: /\b(beta|codes?|testers?|early access)\b/,
@@ -55,8 +57,8 @@
     hello: { find: /^(hi+|hello|hey|namaste|good (morning|afternoon|evening))\b/, say: "Hello, and welcome. What would you like to know about Bimuti or its apps?" }
   };
   // Named apps first, so "is PillPal free?" gets the PillPal answer.
-  var ORDER = ['bot', 'medswitch', 'pillpal', 'medman', 'killswitch', 'rentuk', 'pema', 'beta', 'source', 'founder', 'human', 'privacy', 'price', 'account', 'meaning', 'apps', 'thanks', 'hello'];
-  var APPS = ['medswitch', 'pillpal', 'medman', 'killswitch', 'rentuk', 'pema'];
+  var ORDER = ['bot', 'medswitch', 'pillpal', 'medswot', 'medman', 'killswitch', 'rentuk', 'pema', 'beta', 'source', 'founder', 'human', 'privacy', 'price', 'account', 'meaning', 'apps', 'thanks', 'hello'];
+  var APPS = ['medswitch', 'pillpal', 'medswot', 'medman', 'killswitch', 'rentuk', 'pema'];
 
   function answer(raw) {
     var q = raw.toLowerCase().replace(/[\u2018\u2019]/g, "'").replace(/\s+/g, ' ').trim();
@@ -119,6 +121,7 @@
     var q = add('ask-u', text);
     var a = answer(text);
     var m = add('ask-a', a.say, a.links);
+    if (a.id.split('+').some(function (id) { return TOPICS[id] && TOPICS[id].silent; })) { log.scrollTop = q.offsetTop - log.offsetTop - 8; return; }
     var btn = el('button', 'ask-listen');
     btn.type = 'button';
     label(btn, false);
