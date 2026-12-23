@@ -28,7 +28,7 @@
     medswitch: { find: /\bmed(s|icine|ication)?[ -]?switch\w*\b/,
       say: "MedSwitch is being built to support healthcare professionals with switches between mental health medicines. It is part of MedMan, Bimuti's medicines apps. It is still in progress, so it isn't open to use yet." },
     medswot: { find: /\bmed[ -]?swot\w*\b/, silent: true, // no recording yet
-      say: "MedSwot is a free pharmacy game for students, trainees and pharmacists. Treat patients from the inside, check a daily shift of prescriptions, or find the mystery medicine. It was made with AI, for education and fun only, and may contain errors. It is part of MedMan. No sign-up and no adverts.", links: [['Open MedSwot', 'https://medswot.bimuti.com/']] },
+      say: "MedSwot is a free pharmacy game for students, trainees and pharmacists. Treat patients from the inside, check a daily shift of prescriptions, or work out which medicine is causing a problem. It was made with AI, for education and fun only, and may contain errors. It is part of MedMan. No sign-up and no adverts.", links: [['Open MedSwot', 'https://medswot.bimuti.com/']] },
     medman: { find: /\bmed[ -]?man\b/, silent: true, // the recording still says two apps
       say: "MedMan is Bimuti's family of medicines apps. It has three: PillPal, a medicine reminder and record (in beta), MedSwot, a pharmacy game, and MedSwitch, for switches between mental health medicines (in progress)." },
     killswitch: { find: /\bkill[ -]?switch\b/,
