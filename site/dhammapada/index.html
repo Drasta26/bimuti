@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+    <meta charset="UTF-8">
+    <!-- Only this site's own files load, plus answers from the Dhammapada relay. No cookies, trackers or outside scripts or fonts. -->
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'self' https://dhammapada-relay.rentuk.workers.dev; object-src 'none'; base-uri 'none'; form-action 'none'">
+    <meta name="color-scheme" content="light">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ask the Dhammapada • Bimuti</title>
+    <meta name="description" content="Ask a question and get an answer drawn only from the 423 verses of the Dhammapada, with every verse named so you can read it yourself. No accounts, no trackers.">
+    <meta name="referrer" content="no-referrer">
+    <meta name="author" content="द्रष्टा (Drasta)">
+    <meta name="theme-color" content="#1f4d3a">
+    <link rel="canonical" href="https://bimuti.com/dhammapada/">
+    <link rel="icon" href="../logo.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="../apple-touch-icon.png">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Bimuti">
+    <meta property="og:title" content="Ask the Dhammapada">
+    <meta property="og:description" content="Answers drawn only from the Dhammapada, with every verse named.">
+    <meta property="og:url" content="https://bimuti.com/dhammapada/">
+    <link rel="stylesheet" href="style.css?v=1">
+    <script src="search.js?v=1" defer></script>
+    <script src="app.js?v=1" defer></script>
+</head>
+<body>
+    <header class="top">
+        <div class="wrap head">
+            <svg class="leaf" viewBox="0 0 64 76" aria-hidden="true"><path d="M32 4C14 18 6 34 10 50c3 12 12 18 22 20 10-2 19-8 22-20C58 34 50 18 32 4Z" fill="#7fb894"/><path d="M32 74V10M32 26l-12-8M32 26l12-8M32 40 16 30M32 40l16-10M32 54 18 46M32 54l14-8" stroke="#1f4d3a" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg>
+            <div>
+                <h1>Ask the Dhammapada</h1>
+                <p>Answers drawn only from the 423 verses, with every verse named so you can read it yourself.</p>
+            </div>
+        </div>
+        <nav class="wrap tabs" aria-label="Sections">
+            <a href="#ask" id="tab-ask">Ask</a>
+            <a href="#read" id="tab-read">Read the verses</a>
+            <a href="../" class="home">Bimuti</a>
+        </nav>
+    </header>
+
+    <main>
+        <section id="ask-view" class="wrap">
+            <div class="bar">
+                <p class="hint" id="mode">Ask anything. If the Dhammapada doesn't speak to it, you'll be told so.</p>
+                <button class="plain" id="clear" type="button">Clear chat</button>
+            </div>
+            <div id="log" aria-live="polite"></div>
+            <div class="starter" id="starter"></div>
+            <form id="f">
+                <label for="q" class="sr">Your question</label>
+                <textarea id="q" rows="1" maxlength="400" placeholder="e.g. How do I deal with anger?" autocomplete="off"></textarea>
+                <button class="go" id="send">Ask</button>
+            </form>
+        </section>
+
+        <section id="read-view" class="wrap" hidden>
+            <div class="tools">
+                <label for="sel" class="sr">Chapter</label><select id="sel"></select>
+                <label for="find" class="sr">Search all verses</label><input id="find" type="search" placeholder="Search all verses">
+            </div>
+            <div id="chap"></div>
+            <div id="verses"><p class="hint">Loading the verses…</p></div>
+        </section>
+    </main>
+
+    <div id="pop" class="verse pop" role="dialog" aria-label="Verse" hidden></div>
+
+    <footer class="wrap foot">
+        <p>Text: <i>The Dhammapada: The Buddha's Path of Wisdom</i>, translated from the Pali by Acharya Buddharakkhita. © 1985 Buddhist Publication Society, Kandy. For free distribution only; shared here free of charge, as its licence requires.</p>
+        <p><b>Privacy:</b> no accounts, cookies or trackers, and your chat is not saved. To write an answer, your question (and the last two answers, for context) goes through our relay to Anthropic's Claude. The relay keeps nothing.</p>
+        <p>Answers are written by AI from these verses and can be wrong. Check the cited verses, and for personal guidance speak with a qualified teacher. Not medical advice: in an emergency call 999, for urgent help NHS 111, or Samaritans free on 116 123.</p>
+    </footer>
+</body>
+</html>

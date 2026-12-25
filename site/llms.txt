@@ -13,6 +13,7 @@
 - [Home](https://bimuti.com/): the apps and the privacy promise.
 - [About the founder](https://bimuti.com/about.html): Dr Asta Ratna Prajapati (Drasta), pharmacist, researcher, AI builder and mindfulness guide.
 - [Privacy](https://bimuti.com/privacy.html): no cookies, no trackers, no accounts.
+- [Ask the Dhammapada](https://bimuti.com/dhammapada/): answers drawn only from the 423 verses of the Dhammapada (Acharya Buddharakkhita's translation), each verse named.
 
 ## Contact
 - contact@bimuti.com
