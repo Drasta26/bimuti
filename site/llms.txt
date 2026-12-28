@@ -4,11 +4,11 @@
 
 ## Apps
 - [RentUK](https://rentuk.bimuti.com/): property admin for UK landlords.
-- PeMA: personal mindfulness. In beta.
+- PeMA: Personal Mindfulness Assistant. In beta.
 - MedMan: medicines apps.
   - [PillPal](https://pillpal.bimuti.com/): medicine reminder and record. In beta.
   - [MedSwot](https://medswot.bimuti.com/): the pharmacy game, for learning and fun.
-  - MedSwitch: in progress.
+  - MedSwitch: in beta, not open to the public yet.
 
 ## Pages
 - [Home](https://bimuti.com/): the apps and the privacy promise.
