@@ -11,6 +11,10 @@ MODEL = "claude-haiku-5-5"
 # Most questions answered per day for everyone together (needs the DAILY store below).
 DAILY_CAP = "500"
 
+# No request logs or traces: questions are private.
+[observability]
+enabled = false
+
 # About 10 questions a minute per visitor (approximate, per Cloudflare location).
 [[ratelimits]]
 name = "RATE_LIMITER"
