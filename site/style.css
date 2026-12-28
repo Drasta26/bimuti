@@ -572,7 +572,6 @@ footer .promise { max-width: 100%; }
 .sub { max-width: none; }
 .app-text span b { font-size: inherit; letter-spacing: inherit; color: var(--text); }
 .suite a.go { text-decoration: none; }
-.suite-apps { container-type: inline-size; column-gap: 8px; }
-.suite .suite-apps .go { padding: 0 .75em; font-size: clamp(.68rem, 4.1cqi, 1rem); }
+.suite-apps { container-type: inline-size; column-gap: 6px; }
+.suite .suite-apps .go { padding: 0 .65em; font-size: clamp(.66rem, 3.9cqi, 1rem); }
 .suite .suite-apps .go svg { display: none; }
-.suite .suite-apps .suite-soon { font-size: clamp(.68rem, 4.1cqi, 1rem); }
