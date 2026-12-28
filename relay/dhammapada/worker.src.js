@@ -121,7 +121,7 @@ export default {
     try { body = JSON.parse(text); } catch { return json(400, { error: 'bad_request' }, ok); }
     const input = checkInput(body);
     if (!input) return json(400, { error: 'bad_request' }, ok);
-    if (EMERGENCY.test(input.question.toLowerCase())) return json(200, { crisis: true }, ok);
+    if (EMERGENCY.test(input.question.toLowerCase().replace(/[\u2018\u2019]/g, "'"))) return json(200, { crisis: true }, ok);
     if (env.RATE_LIMITER) {
       const ip = request.headers.get('cf-connecting-ip') || 'unknown';
       const { success } = await env.RATE_LIMITER.limit({ key: ip });

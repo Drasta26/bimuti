@@ -9,6 +9,8 @@
     'What makes a good friend?', 'What is the path to Nibbana?', 'Why does craving cause suffering?'];
   let S = null, busy = false, relayDown = false;
   const msgs = []; // {role: 'user' | 'assistant', text}
+  // Same pattern as the relay: checked here too, so help numbers show even when the relay is down.
+  const EMERGENCY = /\b(chest pains?|heart attack|stroke|(can'?t|can ?not|struggling to|unable to|hard to) breathe?|not breathing|(throat|tongue|face|lips) (is |are )?(closing|swelling|swollen)|swollen (throat|tongue|face|lips)|allergic reaction|anaphyla\w*|overdos\w*|too many (pills|tablets|capsules|medicines)|unconscious|seizure|having a fit|suicid\w*|kill(ing)? myself|want to die|end (my life|it all)|don'?t want to (live|be here)|self[- ]?harm\w*|(hurt|harm|cut)(ing|ting)? myself|poison(ed|ing)|swallowed)\b/;
 
   // ---------- small helpers ----------
   const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
@@ -121,7 +123,8 @@
     box.append(el('p', 'hint', 'Reading the verses…'));
     box.scrollIntoView({ block: 'nearest' });
     let reply = null, status = 0;
-    if (!relayDown) {
+    if (EMERGENCY.test(q.toLowerCase().replace(/[\u2018\u2019]/g, "'"))) reply = { crisis: true };
+    else if (!relayDown) {
       try {
         const r = await fetch(RELAY, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ question: q, history }) });
         status = r.status;
