@@ -2,7 +2,7 @@
 
 Lets the page at bimuti.com/dhammapada/ answer questions with Claude without visitors entering a key. The owner's Anthropic key is a Cloudflare secret: never in the page, this repository or the browser. Same pattern as the PeMA relay.
 
-**Status:** built and tested (24-25 Dec 2026). Not deployed. Until it is, the page still works: it shows the verses that best match each question.
+**Status:** the Worker `dhammapada-relay` deploys itself from this folder whenever `main` changes (Cloudflare Workers Builds, set up 28 Dec 2026). It answers only once the owner adds the secret `ANTHROPIC_API_KEY`; until then the page shows the verses that best match each question.
 
 ## What it does
 - Accepts requests only from the sites in `ALLOWED_ORIGINS`.
@@ -15,12 +15,10 @@ Lets the page at bimuti.com/dhammapada/ answer questions with Claude without vis
 
 The site check stops other websites, not scripts that fake the origin, so the monthly spend limit on the key is the real cost control.
 
-## Deploying (each step needs the CEO's approval)
-1. In the Anthropic Console, create a key just for this relay and set a monthly spend limit on it.
-2. Build the single file: `node relay/dhammapada/build.mjs` (writes `relay/dhammapada/dist/worker.js`; no packages needed).
-3. Cloudflare dashboard: Workers & Pages > Create > Worker, name it `dhammapada-relay`, paste `dist/worker.js`, deploy.
-4. Worker Settings: add the secret `ANTHROPIC_API_KEY` (paste it yourself), the variables `ALLOWED_ORIGINS` and `MODEL` as in `wrangler.toml`, and a rate-limit binding `RATE_LIMITER` (10 per 60 s). Optional: a KV namespace bound as `DAILY`. Turn request logs off.
-5. Check the Worker's address matches `RELAY` in `site/dhammapada/app.js` and the `connect-src` in `site/dhammapada/index.html` (expected `https://dhammapada-relay.rentuk.workers.dev`). If not, update both.
+## Deploying
+1. Change `worker.src.js`, run `node relay/dhammapada/build.mjs` and the tests, and commit `dist/worker.js` too. Merging to `main` deploys it, with the variables and rate limit in `wrangler.toml`.
+2. The owner adds the key once, himself: in the Anthropic Console, a key just for this relay with a monthly spend limit; then in Cloudflare, `dhammapada-relay` > Settings > Variables and secrets > Add, type Secret, name `ANTHROPIC_API_KEY`. Deploys keep it.
+3. The Worker's address must match `RELAY` in `site/dhammapada/app.js` and `connect-src` in `site/dhammapada/index.html` (`https://dhammapada-relay.rentuk.workers.dev`).
 
 ## Tests
 `cd relay/dhammapada && node build.mjs && node --test worker.test.mjs` (Anthropic is stubbed; no key, no network).
