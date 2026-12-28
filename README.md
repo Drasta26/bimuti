@@ -11,6 +11,7 @@ Bimuti comes from *vimukti* (विमुक्ति): freedom.
 - `site/privacy.html` is the plain-English privacy page; `site/about.html` is the founder page, opened from the person icon in the header; `site/sitemap.xml`, `site/robots.txt` and `site/manifest.webmanifest` help search engines and phones.
 - `site/beta-gate.js` checks the PeMA and PillPal beta code on the visitor's device (a light gate for testers, not security).
 - `site/ask.js` is Ask Bimuti AI: ready-made answers matched on the visitor's device. No AI model, no API key, nothing sent. Update its answers when an app changes, then run `node ask.test.js`. Spoken answers are recordings in `site/voice/`, made in ElevenLabs with an AI copy of Drasta's voice; record an answer again when its text changes. The recordings are then slowed 7% and lowered about 3.5% (ffmpeg `rubberband=tempo=0.93:pitch=0.965:formant=preserved`, plus +2 dB at 140 Hz), at Drasta's request.
+- `site/dhammapada/` is Ask the Dhammapada: questions answered only from the Dhammapada's 423 verses (Acharya Buddharakkhita's translation, BPS 1985, free distribution), each verse named. Answers come through `relay/dhammapada/` (a Cloudflare Worker holding the Claude key; see its README). Until the relay is deployed, the page shows the closest matching verses. Its tests: `cd relay/dhammapada && node build.mjs && node --test worker.test.mjs`.
 - Each app lives on its own sub-address (for example `rentuk.bimuti.com`), so each app's on-device data stays separate.
 
 Licence: MIT.

@@ -1,0 +1,29 @@
+# Ask the Dhammapada relay. Deploy only with the CEO's approval.
+name = "dhammapada-relay"
+main = "dist/worker.js"
+compatibility_date = "2026-12-01"
+
+[vars]
+# Only these pages may use the relay (comma-separated, no trailing slash).
+ALLOWED_ORIGINS = "https://bimuti.com,https://www.bimuti.com"
+# Answers come only from a fixed text, so the small model is enough. Change here to use another.
+MODEL = "claude-haiku-5-5"
+# Most questions answered per day for everyone together (needs the DAILY store below).
+DAILY_CAP = "500"
+
+# About 10 questions a minute per visitor (approximate, per Cloudflare location).
+[[ratelimits]]
+name = "RATE_LIMITER"
+namespace_id = "1003"
+
+  [ratelimits.simple]
+  limit = 10
+  period = 60
+
+# Daily counter only (a number per day, nothing about anyone). Create a KV namespace and put its id here.
+# [[kv_namespaces]]
+# binding = "DAILY"
+# id = "<KV namespace id>"
+
+# The Anthropic key is NOT in this file. The owner adds it as a secret named ANTHROPIC_API_KEY
+# in the Cloudflare dashboard (Settings > Variables and secrets). Never put it in a file or a chat.
