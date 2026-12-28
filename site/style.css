@@ -175,7 +175,7 @@ main {
 /* ---- Apps ---- */
 .apps { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; }
 .apps > * { min-width: 0; }
-.label { margin: 0 0 2px 4px; font-size: 0.8rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+.label { margin: 0 0 2px 4px; font-size: 0.8rem; font-weight: 700; letter-spacing: 0.08em; color: var(--muted); }
 .app {
   display: flex; align-items: center; gap: 14px;
   padding: 14px 14px 14px 14px; min-height: 86px;
@@ -523,7 +523,7 @@ footer .promise { max-width: 100%; }
 .ask-open { border: 0; font-family: inherit; cursor: pointer; margin: 0; }
 /* Only as wide as its words, in the centre */
 .ask-open { display: flex; width: fit-content; margin: 0 auto; }
-.ask-open[hidden], #ask-mic[hidden] { display: none; }
+.ask-open[hidden] { display: none; }
 .ask-open:focus-visible, #ask button:focus-visible, #ask a:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
 /* While the window is open the page behind stays completely still */
 .ask-lock, .ask-lock body { overflow: hidden; overscroll-behavior: none; }
@@ -541,7 +541,7 @@ footer .promise { max-width: 100%; }
 .ask-head .mark svg { width: 30px; height: 30px; }
 .ask-head h2 { flex: 1; margin: 0; font-size: 1.2rem; letter-spacing: -0.02em; color: var(--text); }
 #ask-close { width: 44px; height: 44px; display: grid; place-items: center; padding: 0; border: 0; border-radius: 999px; background: var(--tag-bg); color: var(--accent); cursor: pointer; }
-#ask-close svg, #ask-mic svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+#ask-close svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .ask-note { flex: none; margin: 0; padding: 0 18px 12px; font-size: 0.82rem; line-height: 1.4; color: var(--muted); border-bottom: 1px solid var(--line); }
 #ask-log { flex: 1; min-height: 0; overflow-x: hidden; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; padding: 18px; display: flex; flex-direction: column; gap: 12px; }
 #ask-log:focus-visible { outline: 3px solid var(--accent); outline-offset: -3px; }
@@ -550,15 +550,9 @@ footer .promise { max-width: 100%; }
 .ask-u { align-self: flex-end; background: var(--headline); color: #fff; border-bottom-right-radius: 6px; }
 .ask-links { display: flex; flex-wrap: wrap; gap: 4px 16px; margin-top: 4px; }
 .ask-links a { display: inline-flex; align-items: center; min-height: 40px; color: var(--headline); font-weight: 700; }
-.ask-listen { display: block; min-height: 40px; margin: 6px 0 -4px; padding: 0 14px; border: 0; border-radius: 999px; background: var(--beta-bg); color: var(--headline); font: inherit; font-size: 0.88rem; font-weight: 700; cursor: pointer; }
-.ask-status { flex: none; margin: 0; padding: 0 20px; font-size: 0.86rem; line-height: 1.4; font-weight: 600; color: var(--accent); }
-.ask-status:not(:empty) { padding-top: 8px; }
 #ask-form { flex: none; display: flex; align-items: center; gap: 8px; padding: 10px 14px calc(14px + env(safe-area-inset-bottom)); }
 #ask-in { flex: 1; min-width: 0; height: 48px; padding: 0 16px; border-radius: 999px; border: 2px solid var(--line); background: #fff; color: var(--text); font: inherit; font-size: 1rem; }
 #ask-in:focus { outline: none; border-color: var(--headline); }
-#ask-mic { flex: none; width: 48px; height: 48px; display: grid; place-items: center; padding: 0; border: 0; border-radius: 999px; background: var(--beta-bg); color: var(--headline); cursor: pointer; }
-#ask-mic.on { background: #c63f26; color: #fff; animation: listening 1.4s ease-in-out infinite; }
-@keyframes listening { 50% { box-shadow: 0 0 0 7px rgba(198, 63, 38, 0.2); } }
 #ask-form .go { border: 0; font-family: inherit; cursor: pointer; min-height: 48px; padding: 0 18px; }
 /* Phones: the window fills the screen, so there is nothing behind it to move */
 @media (max-width: 599px) {
@@ -573,3 +567,12 @@ footer .promise { max-width: 100%; }
   .suite-apps { row-gap: 3px; }
   main:not(.doc):not(.lost) { gap: 10px; }
 }
+
+/* 28 Dec 2026: assistants wording; the three MedMan apps on one line; no underline on links styled as buttons. */
+.sub { max-width: none; }
+.app-text span b { font-size: inherit; letter-spacing: inherit; color: var(--text); }
+.suite a.go { text-decoration: none; }
+.suite-apps { container-type: inline-size; column-gap: 8px; }
+.suite .suite-apps .go { padding: 0 .75em; font-size: clamp(.68rem, 4.1cqi, 1rem); }
+.suite .suite-apps .go svg { display: none; }
+.suite .suite-apps .suite-soon { font-size: clamp(.68rem, 4.1cqi, 1rem); }
