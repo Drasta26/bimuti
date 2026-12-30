@@ -275,6 +275,7 @@ footer { text-align: center; display: grid; gap: 6px; justify-items: center; }
   color: var(--text); background: var(--card); border: 2px solid var(--line);
 }
 #gate-code:focus { outline: none; border-color: var(--headline); }
+#gate-code[inputmode="text"] { letter-spacing: normal; text-indent: 0; }
 #gate-code[aria-invalid="true"] { border-color: #c63f26; }
 .gate-msg { margin: 0; min-height: 1.2em; font-size: 0.9rem; font-weight: 600; color: var(--accent); }
 .gate-actions { display: flex; gap: 10px; width: 100%; }
