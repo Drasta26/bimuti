@@ -582,3 +582,11 @@ footer .promise { max-width: 100%; }
 .doc .top .brand { margin-bottom: 0; }
 .doc .top .back { display: inline-flex; align-items: center; justify-content: flex-end; min-height: 44px; min-width: 56px; text-decoration: none; }
 .doc .why-line { white-space: nowrap; font-size: min(1rem, 4.3vw); }
+
+/* PeMA's name stays whole on one line, shrinking a little on narrow cards */
+.app-text:has(> .one-line) { container-type: inline-size; }
+.app-text span.one-line { white-space: nowrap; font-size: min(0.95rem, 5.8cqi); }
+/* Beta sits in PeMA's top right corner so the name line gets the card's full width */
+#pema-open { position: relative; }
+#pema-open .beta-tag { position: absolute; top: 9px; right: 12px; }
+@media (max-width: 340px) { #pema-open .beta-tag { top: 3px; right: 8px; padding-top: 1px; padding-bottom: 1px; font-size: .66rem; } }
