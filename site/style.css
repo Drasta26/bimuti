@@ -576,3 +576,9 @@ footer .promise { max-width: 100%; }
 .suite-apps { container-type: inline-size; column-gap: 6px; }
 .suite .suite-apps .go { padding: 0 .65em; font-size: clamp(.66rem, 3.9cqi, 1rem); }
 .suite .suite-apps .go svg { display: none; }
+
+/* About page: Back link top right; the "Why Bimuti" phrase whole on its own line */
+.doc .top { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 22px; }
+.doc .top .brand { margin-bottom: 0; }
+.doc .top .back { display: inline-flex; align-items: center; justify-content: flex-end; min-height: 44px; min-width: 56px; text-decoration: none; }
+.doc .why-line { white-space: nowrap; font-size: min(1rem, 4.3vw); }
